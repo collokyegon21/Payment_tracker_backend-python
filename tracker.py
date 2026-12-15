@@ -1,6 +1,6 @@
 """The business logic. It never prints or asks for input."""
 from models import Buyer, Payment, Purchase, Seller
-from validators import clean_phone
+from utils_functions import clean_phone
 
 
 class Tracker:

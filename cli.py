@@ -2,10 +2,10 @@
 from models import PAYMENT_METHODS
 from storage import StorageError
 from tracker import Tracker
-from validators import clean_amount, clean_name, clean_phone, clean_text
+from utils_functions import clean_amount, clean_name, clean_phone, clean_text
 
 MENU = """
-===== PayTrack =====
+  Payment Tracker
 1. Create a purchase
 2. Record a payment
 3. View purchases
@@ -27,7 +27,7 @@ def money(amount):
 
 
 def create_purchase(tracker):
-    print("\n--- Create a purchase ---")
+    print("\n Create a purchase")
     buyer_name = ask("Buyer name", clean_name)
     buyer_phone = ask("Buyer phone", clean_phone)
     seller_name = ask("Seller name", clean_name)
@@ -42,10 +42,10 @@ def create_purchase(tracker):
 
 
 def record_payment(tracker):
-    print("\n--- Record a payment ---")
+    print("\nRecord a payment")
     open_purchases = [p for p in tracker.purchases if p.balance > 0]
     if not open_purchases:
-        print("There are no purchases with a balance.")
+        print("No purchase has a balance left.")
         return
     for p in open_purchases:
         print(f"  {p.id}. {p.item} ({p.buyer.name}) balance {money(p.balance)}")
@@ -85,7 +85,7 @@ def run(storage):
     try:
         tracker = Tracker(storage)
     except StorageError as error:
-        print(f"Cannot start: {error}")
+        print(f"Can't start: {error}")
         return
     actions = {"1": create_purchase, "2": record_payment, "3": view_purchases}
     while True:
@@ -96,11 +96,11 @@ def run(storage):
                 print("Goodbye.")
                 return
             if choice not in actions:
-                print("Please choose 0, 1, 2 or 3.")
+                print("Pick 0, 1, 2 or 3.")
                 continue
             actions[choice](tracker)
         except (ValueError, StorageError) as error:
-            print(f"Could not complete that: {error}")
+            print(f"That didn't work: {error}")
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye.")
             return

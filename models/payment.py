@@ -1,6 +1,6 @@
 from datetime import date
 
-from validators import clean_amount
+from utils_functions import clean_amount
 
 PAYMENT_METHODS = ["M-Pesa", "Bank", "Cash"]
 

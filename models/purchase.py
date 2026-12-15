@@ -1,6 +1,6 @@
 from datetime import date
 
-from validators import clean_amount, clean_text
+from utils_functions import clean_amount, clean_text
 
 
 class Purchase:

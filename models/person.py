@@ -1,4 +1,4 @@
-from validators import clean_name, clean_phone
+from utils_functions import clean_name, clean_phone
 
 
 class Person:
