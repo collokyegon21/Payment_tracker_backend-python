@@ -1,19 +1,14 @@
 from datetime import date
 
-from utils_functions import clean_amount, clean_text
+from utils_functions import check_amount, clean_text
 
 
 class Purchase:
-    """One hire purchase between a buyer and a seller.
-
-    One purchase has many payments (one-to-many). Because a purchase links one
-    buyer to one seller, a buyer can deal with many sellers and a seller with
-    many buyers (many-to-many).
-    """
+   
 
     def __init__(self, purchase_id, buyer, seller, item, total_price, deposit=0, start_date=None):
-        total_price = clean_amount(total_price, "Total price")
-        deposit = clean_amount(deposit, "Deposit", allow_zero=True)
+        total_price = check_amount(total_price, "Total price")
+        deposit = check_amount(deposit, "Deposit", allow_zero=True)
         if deposit > total_price:
             raise ValueError("Deposit cannot be more than the total price.")
 

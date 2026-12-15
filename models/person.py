@@ -1,15 +1,13 @@
-from utils_functions import clean_name, clean_phone
+from utils_functions import check_name, check_phone
 
 
 class Person:
-    """Parent class. Buyer and Seller inherit from it."""
-
-    ROLE = "Person"
+    
 
     def __init__(self, person_id, name, phone):
         self._id = person_id
         self._purchases = []
-        self.name = name    # these go through the setters below, so they are validated
+        self.name = name    
         self.phone = phone
 
     @property
@@ -22,7 +20,7 @@ class Person:
 
     @name.setter
     def name(self, value):
-        self._name = clean_name(value)
+        self._name = check_name(value)
 
     @property
     def phone(self):
@@ -30,7 +28,7 @@ class Person:
 
     @phone.setter
     def phone(self, value):
-        self._phone = clean_phone(value)
+        self._phone = check_phone(value)
 
     @property
     def purchases(self):

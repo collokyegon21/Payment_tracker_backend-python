@@ -1,12 +1,12 @@
 from datetime import date
 
-from utils_functions import clean_amount
+from utils_functions import check_amount, clean_text
 
 PAYMENT_METHODS = ["M-Pesa", "Bank", "Cash"]
 
 
 class Payment:
-    """One payment made towards a purchase."""
+    
 
     def __init__(self, payment_id, amount, method, pay_date=None):
         self._id = payment_id
@@ -24,7 +24,7 @@ class Payment:
 
     @amount.setter
     def amount(self, value):
-        self._amount = clean_amount(value, "Payment amount")
+        self._amount = check_amount, clean_text(value, "Payment amount")
 
     @property
     def method(self):

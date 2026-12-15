@@ -2,11 +2,12 @@ from models.person import Person
 
 
 class Buyer(Person):
-    ROLE = "Buyer"
+    
 
     @property
     def sellers(self):
-        """Sellers this buyer has bought from (many-to-many, through Purchase)."""
+       
+       
         sellers = []
         for purchase in self._purchases:
             if purchase.seller not in sellers:

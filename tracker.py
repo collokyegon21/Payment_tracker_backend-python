@@ -1,6 +1,5 @@
-"""The business logic. It never prints or asks for input."""
 from models import Buyer, Payment, Purchase, Seller
-from utils_functions import clean_phone
+from utils_functions import check_phone
 
 
 class Tracker:
@@ -10,7 +9,9 @@ class Tracker:
 
     def create_purchase(self, buyer_name, buyer_phone, seller_name, seller_phone,
                         item, total_price, deposit):
-        # A phone number identifies a person, so the same buyer or seller is reused
+
+
+
         buyer = self._find(self.buyers, buyer_phone) or Buyer(self._next_id(self.buyers), buyer_name, buyer_phone)
         seller = self._find(self.sellers, seller_phone) or Seller(self._next_id(self.sellers), seller_name, seller_phone)
         purchase = Purchase(self._next_id(self.purchases), buyer, seller, item, total_price, deposit)
@@ -38,7 +39,7 @@ class Tracker:
 
     @staticmethod
     def _find(people, phone):
-        phone = clean_phone(phone)
+        phone = check_phone(phone)
         for person in people:
             if person.phone == phone:
                 return person

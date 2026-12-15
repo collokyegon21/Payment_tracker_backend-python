@@ -1,4 +1,3 @@
-"""Saves and loads everything as JSON. Objects are linked by their IDs."""
 import json
 from pathlib import Path
 
@@ -28,21 +27,24 @@ class Storage:
             raise StorageError(f"Could not save data: {error}") from error
 
     def load(self):
-        """Return three lists: buyers, sellers, purchases."""
+        
         if not self.path.exists():
             return [], [], []
+            
         try:
             raw = json.loads(self.path.read_text(encoding="utf-8"))
             buyers = {d["id"]: Buyer(d["id"], d["name"], d["phone"]) for d in raw["buyers"]}
             sellers = {d["id"]: Seller(d["id"], d["name"], d["phone"]) for d in raw["sellers"]}
             purchases = []
             for d in raw["purchases"]:
-                # the saved IDs tell us which buyer and seller each purchase belongs to
+                
+                
                 purchase = Purchase(d["id"], buyers[d["buyer_id"]], sellers[d["seller_id"]],
                                     d["item"], d["total_price"], d["deposit"], d["start_date"])
                 for p in d["payments"]:
                     purchase.add_payment(Payment(p["id"], p["amount"], p["method"], p["date"]))
                 purchases.append(purchase)
+                
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise StorageError(f"Could not read {self.path.name}: {error!r}") from error
         return list(buyers.values()), list(sellers.values()), purchases

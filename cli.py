@@ -1,8 +1,7 @@
-"""The command-line menu. It only asks questions and prints answers."""
 from models import PAYMENT_METHODS
 from storage import StorageError
 from tracker import Tracker
-from utils_functions import clean_amount, clean_name, clean_phone, clean_text
+from utils_functions import check_amount, check_name, check_phone, clean_text
 
 MENU = """
   Payment Tracker
@@ -14,7 +13,7 @@ MENU = """
 
 
 def ask(prompt, cleaner):
-    """Keep asking until the answer passes the check."""
+    
     while True:
         try:
             return cleaner(input(f"{prompt}: "))
@@ -29,13 +28,13 @@ def money(amount):
 def create_purchase(tracker):
     print("\n Create a purchase")
     buyer_name = ask("Buyer name", clean_name)
-    buyer_phone = ask("Buyer phone", clean_phone)
+    buyer_phone = ask("Buyer phone", check_phone)
     seller_name = ask("Seller name", clean_name)
-    seller_phone = ask("Seller phone", clean_phone)
+    seller_phone = ask("Seller phone", check_phone)
     item = ask("Item bought", lambda v: clean_text(v, "Item name"))
-    total = ask("Total price (KES)", lambda v: clean_amount(v, "Total price"))
+    total = ask("Total price (KES)", lambda v: check_amount(v, "Total price"))
     deposit = ask("Deposit paid (KES, 0 if none)",
-                  lambda v: clean_amount(v, "Deposit", allow_zero=True))
+                  lambda v: check_amount(v, "Deposit", allow_zero=True))
     purchase = tracker.create_purchase(buyer_name, buyer_phone, seller_name, seller_phone,
                                        item, total, deposit)
     print(f"Purchase {purchase.id} created. Balance: {money(purchase.balance)}")
@@ -51,7 +50,7 @@ def record_payment(tracker):
         print(f"  {p.id}. {p.item} ({p.buyer.name}) balance {money(p.balance)}")
     purchase = ask("Purchase number", tracker.get_purchase)
     amount = ask("Amount paid (KES)",
-                 lambda v: purchase.check_amount(clean_amount(v, "Payment amount")))
+                 lambda v: purchase.check_amount(check_amount(v, "Payment amount")))
     for number, method in enumerate(PAYMENT_METHODS, start=1):
         print(f"  {number}. {method}")
     method = ask("Payment method (number)", choose_method)
