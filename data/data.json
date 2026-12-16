@@ -9,6 +9,11 @@
       "id": 2,
       "name": "Charles",
       "phone": "0723456789"
+    },
+    {
+      "id": 3,
+      "name": "Kevin",
+      "phone": "0790389212"
     }
   ],
   "sellers": [
@@ -21,6 +26,11 @@
       "id": 2,
       "name": "Amco Properties",
       "phone": "0734567890"
+    },
+    {
+      "id": 3,
+      "name": "Property 243",
+      "phone": "0789545789"
     }
   ],
   "purchases": [
@@ -87,6 +97,16 @@
       "item": "Land",
       "total_price": 7000000.0,
       "deposit": 400000.0,
+      "start_date": "2026-12-16",
+      "payments": []
+    },
+    {
+      "id": 5,
+      "buyer_id": 3,
+      "seller_id": 3,
+      "item": "Land",
+      "total_price": 90000000.0,
+      "deposit": 8989898.0,
       "start_date": "2026-12-16",
       "payments": []
     }

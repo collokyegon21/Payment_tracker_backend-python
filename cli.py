@@ -1,6 +1,6 @@
 from models import PAYMENT_METHODS
 from storage import StorageError
-from tracker import Tracker
+from paymenttracker import PaymentTracker
 from utils_functions import check_amount, check_name, check_phone, clean_text
 
 MENU = """
@@ -25,7 +25,7 @@ def money(amount):
     return f"KES {amount:,.2f}"
 
 
-def create_purchase(tracker):
+def create_purchase(paymenttracker):
     print("\n Create a purchase")
     buyer_name = ask("Buyer name", check_name)
     buyer_phone = ask("Buyer phone", check_phone)
@@ -35,26 +35,26 @@ def create_purchase(tracker):
     total = ask("Total price (KES)", lambda v: check_amount(v, "Total price"))
     deposit = ask("Deposit paid (KES, 0 if none)",
                   lambda v: check_amount(v, "Deposit", allow_zero=True))
-    purchase = tracker.create_purchase(buyer_name, buyer_phone, seller_name, seller_phone,
+    purchase = paymenttracker.create_purchase(buyer_name, buyer_phone, seller_name, seller_phone,
                                        item, total, deposit)
     print(f"Purchase {purchase.id} created. Balance: {money(purchase.balance)}")
 
 
-def record_payment(tracker):
+def record_payment(paymenttracker):
     print("\nRecord a payment")
-    open_purchases = [p for p in tracker.purchases if p.balance > 0]
+    open_purchases = [p for p in paymenttracker.purchases if p.balance > 0]
     if not open_purchases:
         print("No purchase has a balance left.")
         return
     for p in open_purchases:
         print(f"  {p.id}. {p.item} ({p.buyer.name}) balance {money(p.balance)}")
-    purchase = ask("Purchase number", tracker.get_purchase)
+    purchase = ask("Purchase number", paymenttracker.get_purchase)
     amount = ask("Amount paid (KES)",
                  lambda v: purchase.check_amount(check_amount(v, "Payment amount")))
     for number, method in enumerate(PAYMENT_METHODS, start=1):
         print(f"  {number}. {method}")
     method = ask("Payment method (number)", choose_method)
-    purchase, payment = tracker.record_payment(purchase.id, amount, method)
+    purchase, payment = paymenttracker.record_payment(purchase.id, amount, method)
     print(f"Payment recorded. Balance: {money(purchase.balance)} ({purchase.status})")
 
 
@@ -64,11 +64,11 @@ def choose_method(value):
     return PAYMENT_METHODS[int(value) - 1]
 
 
-def view_purchases(tracker):
-    if not tracker.buyers:
+def view_purchases(paymenttracker):
+    if not paymenttracker.buyers:
         print("\nNo purchases yet.")
         return
-    for buyer in tracker.buyers:
+    for buyer in paymenttracker.buyers:
         sellers = ", ".join(s.name for s in buyer.sellers)
         print(f"\nBuyer: {buyer.name} ({buyer.phone}) buys from: {sellers}")
         for p in buyer.purchases:
@@ -82,7 +82,7 @@ def view_purchases(tracker):
 
 def run(storage):
     try:
-        tracker = Tracker(storage)
+        tracker = PaymentTracker(storage)
     except StorageError as error:
         print(f"Can't start: {error}")
         return

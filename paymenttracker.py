@@ -2,7 +2,7 @@ from models import Buyer, Payment, Purchase, Seller
 from utils_functions import check_phone
 
 
-class Tracker:
+class PaymentTracker:
     def __init__(self, storage):
         self._storage = storage
         self.buyers, self.sellers, self.purchases = storage.load()
