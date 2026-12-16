@@ -24,7 +24,7 @@ class Payment:
 
     @amount.setter
     def amount(self, value):
-        self._amount = check_amount, clean_text(value, "Payment amount")
+        self._amount = check_amount(value, "Payment amount")
 
     @property
     def method(self):

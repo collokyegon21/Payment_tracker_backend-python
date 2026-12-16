@@ -1,0 +1,94 @@
+{
+  "buyers": [
+    {
+      "id": 1,
+      "name": "Collins",
+      "phone": "0708943442"
+    },
+    {
+      "id": 2,
+      "name": "Charles",
+      "phone": "0723456789"
+    }
+  ],
+  "sellers": [
+    {
+      "id": 1,
+      "name": "Al Hussein Motors",
+      "phone": "0712345678"
+    },
+    {
+      "id": 2,
+      "name": "Amco Properties",
+      "phone": "0734567890"
+    }
+  ],
+  "purchases": [
+    {
+      "id": 1,
+      "buyer_id": 1,
+      "seller_id": 1,
+      "item": "RangeRover",
+      "total_price": 15000000.0,
+      "deposit": 1000000.0,
+      "start_date": "2026-12-16",
+      "payments": [
+        {
+          "id": 1,
+          "amount": 300000.0,
+          "method": "Cash",
+          "date": "2026-12-16"
+        },
+        {
+          "id": 2,
+          "amount": 500000.0,
+          "method": "M-Pesa",
+          "date": "2026-12-16"
+        },
+        {
+          "id": 3,
+          "amount": 13000000.0,
+          "method": "Bank",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "buyer_id": 1,
+      "seller_id": 1,
+      "item": "Mercedes",
+      "total_price": 3000000.0,
+      "deposit": 500000.0,
+      "start_date": "2026-12-16",
+      "payments": [
+        {
+          "id": 1,
+          "amount": 40000.0,
+          "method": "M-Pesa",
+          "date": "2026-12-16"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "buyer_id": 2,
+      "seller_id": 1,
+      "item": "LandRover",
+      "total_price": 300000.0,
+      "deposit": 3000.0,
+      "start_date": "2026-12-16",
+      "payments": []
+    },
+    {
+      "id": 4,
+      "buyer_id": 1,
+      "seller_id": 2,
+      "item": "Land",
+      "total_price": 7000000.0,
+      "deposit": 400000.0,
+      "start_date": "2026-12-16",
+      "payments": []
+    }
+  ]
+}

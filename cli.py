@@ -27,9 +27,9 @@ def money(amount):
 
 def create_purchase(tracker):
     print("\n Create a purchase")
-    buyer_name = ask("Buyer name", clean_name)
+    buyer_name = ask("Buyer name", check_name)
     buyer_phone = ask("Buyer phone", check_phone)
-    seller_name = ask("Seller name", clean_name)
+    seller_name = ask("Seller name", check_name)
     seller_phone = ask("Seller phone", check_phone)
     item = ask("Item bought", lambda v: clean_text(v, "Item name"))
     total = ask("Total price (KES)", lambda v: check_amount(v, "Total price"))
